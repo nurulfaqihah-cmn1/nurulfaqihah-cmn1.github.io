@@ -34,3 +34,4 @@ button[aria-pressed=false]{background:#fff;color:var(--teal)}
 .posts li{padding:.9rem 0;border-bottom:1px solid var(--line)}
 @media(max-width:40rem){.hero{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+article h1{font-size:1.6rem}
