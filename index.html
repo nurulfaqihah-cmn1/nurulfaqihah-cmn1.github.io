@@ -1,0 +1,55 @@
+---
+layout: default
+---
+{% assign p = site.data.profile %}
+<header class="hero">
+<div>
+<p class="status">{{ p.status }}</p>
+<h1>{{ p.name }}</h1>
+<p>{{ p.summary }}</p>
+<p><a class="btn" href="{{ '/assets/cv.pdf' | relative_url }}" download>Download CV (PDF)</a>
+<a class="btn" href="mailto:{{ p.email }}">Email me</a>
+<a class="btn" href="#notebook">Read my notebook</a></p>
+</div>
+<svg viewBox="0 0 200 200" role="img" aria-label="Petri dish with colonies" fill="none" stroke="#0E8F7A" stroke-width="2">
+<circle cx="100" cy="100" r="95"/><circle cx="100" cy="100" r="85"/>
+<g fill="#0E8F7A" stroke="none"><circle cx="70" cy="68" r="14"/><circle cx="126" cy="112" r="20"/><circle cx="78" cy="138" r="9"/><circle cx="138" cy="60" r="6"/></g>
+<g fill="#E9B424" stroke="none"><circle cx="105" cy="48" r="5"/><circle cx="54" cy="107" r="7"/><circle cx="117" cy="155" r="6"/><circle cx="96" cy="95" r="4"/></g>
+</svg>
+</header>
+<section id="about"><h2>About</h2><p>{{ p.bio }}</p><h3>Looking for</h3>
+<ul class="chips">{% for c in p.looking_for %}<li>{{ c }}</li>{% endfor %}</ul></section>
+<section id="experience"><h2>Experience</h2><ol class="timeline">
+{% for e in site.data.experience %}<li><h3>{{ e.role }}</h3><p class="muted">{{ e.place }}. {{ e.dates }}</p>
+<ul>{% for x in e.points %}<li>{{ x }}</li>{% endfor %}</ul></li>{% endfor %}
+</ol></section>
+<section id="projects"><h2>Projects</h2><div class="grid">
+{% assign list = site.projects | sort: "order" %}
+{% for x in list %}<a class="card{% if x.featured %} featured{% endif %}" href="{{ x.url | relative_url }}">
+{% if x.image %}<img src="{{ x.image | relative_url }}" alt="">{% endif %}
+<h3>{{ x.title }}</h3><p>{{ x.blurb }}</p></a>{% endfor %}
+</div></section>
+<section id="notebook"><h2>Notebook</h2>
+<div class="filters">
+<button data-f="all" aria-pressed="true">All</button>
+<button data-f="journal-club" aria-pressed="false">Journal club</button>
+<button data-f="lab-notes" aria-pressed="false">Lab notes</button>
+<button data-f="learning" aria-pressed="false">Learning</button>
+</div>
+<ul class="posts">{% for post in site.posts %}<li data-c="{{ post.category }}"><a href="{{ post.url | relative_url }}">{{ post.title }}</a><br><span class="muted">{{ post.date | date: "%-d %B %Y" }}, {{ post.category | replace: "-", " " }}</span></li>{% endfor %}</ul>
+<p id="none" hidden>No posts in this category yet.</p></section>
+<section id="contact"><h2>Contact</h2>
+<p><a href="mailto:{{ p.email }}">{{ p.email }}</a></p>
+<ul class="chips">{% for l in p.links %}<li><a href="{{ l.url }}">{{ l.name }}</a></li>{% endfor %}</ul></section>
+<script>
+const buttons = document.querySelectorAll('[data-f]');
+buttons.forEach(b => b.onclick = () => {
+  let shown = 0;
+  buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('[data-c]').forEach(li => {
+    li.hidden = b.dataset.f !== 'all' && li.dataset.c !== b.dataset.f;
+    if (!li.hidden) shown++;
+  });
+  document.getElementById('none').hidden = shown > 0;
+});
+</script>

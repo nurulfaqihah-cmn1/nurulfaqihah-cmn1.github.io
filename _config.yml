@@ -1,0 +1,16 @@
+title: Nurul Faqihah
+description: Research portfolio and CV of Nurul Faqihah
+url: "https://nurulfaqihah-cmn1.github.io"
+baseurl: ""
+timezone: Asia/Kuala_Lumpur
+permalink: /notebook/:title/
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+defaults:
+  - scope: {path: "", type: projects}
+    values: {layout: entry}
+  - scope: {path: "", type: posts}
+    values: {layout: entry}
+exclude: [templates, README.md]

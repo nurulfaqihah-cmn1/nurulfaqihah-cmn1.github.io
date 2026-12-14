@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+<nav>{% assign menu = "About,Experience,Projects,Notebook,Contact" | split: "," %}
+<a href="{{ '/' | relative_url }}"><b>{{ site.title }}</b></a>
+{% for m in menu %}<a href="{{ '/' | relative_url }}#{{ m | downcase }}">{{ m }}</a>{% endfor %}
+</nav>
+<main>{{ content }}</main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Newest first. Keep the spaces at the start of each line.
+- role: Research Assistant
+  place: UniSZA
+  dates: Add dates here
+  points:
+    - Reared Black Soldier Fly (BSF) cultures from egg to final instar
+    - Prepared frass and monitored plant growth
+    - "96.4% waste reduction; Waste Reduction Index 12.05; Efficiency of Conversion of Digested Food 2.19"
+    - Microbial culturing and colony enumeration of frass
+- role: Research Assistant
+  place: "Institute for Clinical Research, Digital Health Research and Innovation (DHRi), project AI-Corul"
+  dates: Add dates here
+  points:
+    - Ethics submissions and audit-ready study records
+    - Data entry and validation
+    - Annotated and pre-cleaned clinical datasets for deep learning
+- role: Research Assistant
+  place: Universiti Malaysia Kelantan
+  dates: Add dates here
+  points:
+    - "Sample collection, DNA extraction, PCR, gel electrophoresis and culturing"
+    - Designed and optimized microbial fuel cell (MFC) systems for wastewater treatment
+    - "Reagent inventory, equipment calibration and GLP documentation"
